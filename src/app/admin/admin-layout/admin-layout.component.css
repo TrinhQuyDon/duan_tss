@@ -1,0 +1,142 @@
+/* Khung quản trị chia thành sidebar cố định và vùng nội dung co giãn. */
+.admin-layout {
+  min-height: 100vh;
+  display: flex;
+}
+/* Menu trái và trạng thái hệ thống ở cuối sidebar. */
+.sidebar {
+  width: 264px;
+  flex: 0 0 264px;
+  display: flex;
+  flex-direction: column;
+  padding: 27px 13px 22px;
+  background: var(--teal-dark);
+  color: #f7fffd;
+}
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.side-nav a {
+  padding: 13px 17px;
+  color: #aabbb7;
+  border-radius: 9px;
+  transition: background .18s ease, color .18s ease;
+}
+.side-nav a:hover {
+  color: #fff;
+  background: #1b3832;
+}
+.side-nav a.active {
+  color: #fff;
+  background: var(--teal);
+}
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 12px 16px;
+  color: #94aaa4;
+  font-size: 13px;
+}
+.online-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #2dc8a8;
+}
+/* Phần nội dung chính và thanh trên cùng chứa tiêu đề, tài khoản, thao tác. */
+.admin-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  min-height: 72px;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 30px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.topbar h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--muted);
+}
+.admin-content {
+  flex: 1;
+  padding: 25px 30px 32px;
+}
+/* Thu gọn khoảng cách khi màn hình trung bình. */
+@media (max-width: 1080px) {
+  .sidebar {
+    width: 218px;
+    flex-basis: 218px;
+  }
+  .admin-content {
+    padding-inline: 20px;
+  }
+}
+/* Trên điện thoại, sidebar chuyển thành thanh điều hướng nằm phía trên. */
+@media (max-width: 760px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    flex: 0 0 auto;
+    padding: 12px 15px 0;
+  }
+  .sidebar .brand {
+    padding: 3px 5px 12px;
+    font-size: 18px;
+  }
+  .sidebar .brand-mark {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+  .side-nav {
+    flex-direction: row;
+  }
+  .side-nav a {
+    flex: 1;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .sidebar-bottom {
+    display: none;
+  }
+  .topbar {
+    min-height: 62px;
+    padding-inline: 16px;
+  }
+  .topbar h1 {
+    font-size: 17px;
+  }
+  .topbar-user {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .topbar-user .button {
+    min-height: 35px;
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .admin-content {
+    padding: 17px 14px 24px;
+  }
+}

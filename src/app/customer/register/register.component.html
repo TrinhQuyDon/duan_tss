@@ -1,0 +1,95 @@
+<div class="public-site">
+  <header class="public-header">
+    <a class="brand brand-dark" routerLink="/"><span class="brand-mark"></span><span>CRM Care</span></a>
+    <nav>
+      <a routerLink="/">Trang chủ</a>
+      <a class="button button-primary" routerLink="/register">Tư vấn ngay</a>
+    </nav>
+  </header>
+
+  <main class="register-content">
+    <section class="register-intro">
+      <span class="eyebrow">Tư vấn ngay</span>
+      <h1>Cho chúng tôi biết bạn cần gì</h1>
+      <p>Thông tin của bạn chỉ dùng để liên hệ tư vấn và không chia sẻ cho bên thứ ba.</p>
+      <ul class="check-list">
+        <li>Phản hồi trong vòng 24 giờ làm việc</li>
+        <li>Hoàn toàn miễn phí, không ràng buộc</li>
+        <li>Có thể chọn gọi điện, email hoặc hẹn gặp</li>
+      </ul>
+    </section>
+
+    <form class="panel register-form" (ngSubmit)="submit()">
+      <label>Họ và tên
+        <input
+          [(ngModel)]="name"
+          name="name"
+          required
+          maxlength="100"
+          placeholder="Nguyễn Văn A"
+          autocomplete="name"
+        >
+      </label>
+      <div class="form-two">
+        <label>Email
+          <input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            maxlength="100"
+            placeholder="ban@example.com"
+            autocomplete="email"
+            readonly
+          >
+        </label>
+        <label>Số điện thoại
+          <input
+            type="tel"
+            [(ngModel)]="phone"
+            name="phone"
+            required
+            minlength="10"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            placeholder="0900 000 000"
+            autocomplete="tel"
+          >
+        </label>
+      </div>
+      <label>Nhu cầu tư vấn
+        <textarea
+          [(ngModel)]="need"
+          name="need"
+          rows="4"
+          required
+          maxlength="1000"
+          placeholder="Bạn đang cần tư vấn về điều gì?"
+        ></textarea>
+        <small class="muted">Mô tả ngắn gọn để nhân viên chuẩn bị trước.</small>
+      </label>
+      <label class="consent">
+        <input type="checkbox" [(ngModel)]="consent" name="consent" required>
+        <span>Tôi đồng ý để CRM Care liên hệ theo thông tin trên.</span>
+      </label>
+      <button class="button button-primary button-full" type="submit" [disabled]="busy">
+        Gửi đăng ký
+      </button>
+      @if (submitted) {
+        <p class="success-message" role="status">
+          Đã lưu yêu cầu tư vấn vào hệ thống. Nhân viên sẽ tiếp nhận và liên hệ với bạn.
+        </p>
+      }
+      @if (message) {
+        <p class="api-error" role="alert">{{ message }}</p>
+      }
+    </form>
+  </main>
+
+  <footer class="public-footer">
+    <span>© 2026 CRM Care</span>
+    @if (supportEmail) {
+      <span>{{ supportEmail }}</span>
+    }
+  </footer>
+</div>

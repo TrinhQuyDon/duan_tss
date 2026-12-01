@@ -1,0 +1,122 @@
+<div class="customer-layout">
+  <section class="panel customer-table-panel">
+    <div class="table-toolbar">
+      <div class="table-controls">
+        <input
+          type="search"
+          placeholder="Tìm theo tên, email, số điện thoại"
+          [(ngModel)]="query"
+          aria-label="Tìm yêu cầu"
+        >
+        <select
+          [ngModel]="statusFilter"
+          (ngModelChange)="setStatusFilter($event)"
+          aria-label="Lọc trạng thái"
+        >
+          <option value="all">Tất cả trạng thái</option>
+          <option value="pending">Chưa tư vấn</option>
+          <option value="replied">Đã chốt</option>
+        </select>
+      </div>
+      <span class="muted">{{ filteredRequests.length }} yêu cầu</span>
+    </div>
+
+    @if (errorMessage) {
+      <p class="api-error" role="alert">{{ errorMessage }}</p>
+    }
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Họ tên</th>
+            <th>Liên hệ</th>
+            <th>Trạng thái</th>
+            <th>Phụ trách</th>
+            <th>Ngày gửi</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (request of filteredRequests; track request.id) {
+            <tr
+              (click)="selectRequest(request)"
+              [class.selected-row]="selected?.id === request.id"
+              tabindex="0"
+              (keydown.enter)="selectRequest(request)"
+            >
+              <td><strong>{{ request.name }}</strong></td>
+              <td>
+                <span>{{ request.email }}</span>
+                <span class="muted block">{{ request.phone || 'Chưa cung cấp số điện thoại' }}</span>
+              </td>
+              <td>
+                <span class="status-pill" [ngClass]="statusClass(request.status)">
+                  {{ displayStatus(request.status) }}
+                </span>
+              </td>
+              <td class="muted">{{ request.assignedTo || 'Chưa phân công' }}</td>
+              <td>{{ dateLabel(request.createdAt) }}</td>
+            </tr>
+          } @empty {
+            @if (!loading && !errorMessage) {
+              <tr>
+                <td colspan="5" class="empty-state">
+                  {{ requests.length ? 'Không tìm thấy yêu cầu phù hợp.' : 'Chưa có yêu cầu tư vấn nào được lưu.' }}
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  @if (selected; as request) {
+    <aside class="panel customer-detail">
+      <div class="detail-heading">
+        <div>
+          <h2>{{ request.name }}</h2>
+          <span class="muted">{{ request.email }}</span>
+        </div>
+        <button
+          class="icon-button"
+          type="button"
+          (click)="selected = null"
+          aria-label="Đóng chi tiết"
+        >
+          ×
+        </button>
+      </div>
+      <p class="need-text"><strong>{{ request.subject }}</strong><br>{{ request.message }}</p>
+
+      <label class="detail-label">Trạng thái tư vấn
+        <select [(ngModel)]="statusDraft">
+          <option value="pending">Chưa tư vấn</option>
+          <option value="replied">Đã tư vấn</option>
+        </select>
+      </label>
+      <p class="muted">Phiếu chưa phân công sẽ được nhận về nhân viên khi lưu thay đổi.</p>
+
+      <div class="history-heading"><h3>Phản hồi tư vấn</h3></div>
+      <label class="detail-label">Nội dung phản hồi
+        <textarea
+          [(ngModel)]="replyDraft"
+          maxlength="1000"
+          rows="5"
+          placeholder="Ghi lại nội dung đã trao đổi với khách hàng"
+        ></textarea>
+      </label>
+      <button
+        class="button button-primary button-small"
+        type="button"
+        (click)="saveRequest()"
+        [disabled]="saving"
+      >
+        {{ saving ? 'Đang lưu…' : 'Lưu' }}
+      </button>
+      @if (saveMessage) {
+        <p class="success-message detail-save-message" role="status">{{ saveMessage }}</p>
+      }
+    </aside>
+  }
+</div>

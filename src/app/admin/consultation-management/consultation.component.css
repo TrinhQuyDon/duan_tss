@@ -1,0 +1,272 @@
+/* Hai cột chính: bảng yêu cầu và khung chi tiết đang chọn. */
+.consultation-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.customer-table-panel {
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 19px 20px 13px;
+}
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+.table-controls {
+  min-width: 0;
+  display: flex;
+  gap: 12px;
+}
+.table-controls input {
+  width: min(390px, 34vw);
+}
+.table-controls select {
+  min-width: 170px;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+.block {
+  display: block;
+  margin-top: 3px;
+}
+/* Bảng danh sách, trạng thái và trạng thái rỗng khi không có kết quả. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+th {
+  padding: 13px 14px;
+  color: var(--muted);
+  background: #f7faf9;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  font-size: 14px;
+}
+tbody tr {
+  cursor: pointer;
+  transition: background .15s ease;
+}
+tbody tr:hover {
+  background: #f7fbfa;
+}
+tbody tr.selected-row {
+  background: var(--mint);
+}
+td strong {
+  white-space: nowrap;
+}
+.status-pill {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-new {
+  color: #2051ca;
+  background: #e8efff;
+}
+.status-contacted {
+  color: #b55300;
+  background: #fff2df;
+}
+.status-potential {
+  color: #138448;
+  background: #ddf5e6;
+}
+.status-won {
+  color: #6440bd;
+  background: #efe9fc;
+}
+.empty-state {
+  padding: 28px;
+  color: var(--muted);
+  text-align: center;
+}
+.database-status {
+  margin: 0 0 12px;
+  color: #087b59;
+  font-size: 13px;
+}
+.detail-save-message {
+  margin: -3px 0 12px;
+  font-size: 13px;
+}
+/* Khung chi tiết, trường nhập phản hồi và thành phần lịch sử trao đổi. */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.pagination button {
+  min-width: 30px;
+  min-height: 30px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+.pagination button:hover, .pagination .current-page {
+  color: var(--teal);
+  background: var(--mint);
+}
+.icon-button {
+  min-width: 30px;
+  min-height: 30px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+.customer-detail {
+  width: 302px;
+  flex: 0 0 302px;
+  padding: 20px;
+}
+.detail-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.detail-heading h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+.detail-heading .muted {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.icon-button {
+  font-size: 22px;
+  line-height: 1;
+}
+.need-text {
+  margin: 17px 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+.detail-label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 12px 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.detail-label select {
+  min-height: 39px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 20px 0 15px;
+}
+.history-heading h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-left: 16px;
+}
+.timeline::before {
+  position: absolute;
+  top: 5px;
+  bottom: 8px;
+  left: 4px;
+  width: 2px;
+  content: '';
+  background: var(--line);
+}
+.timeline-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+.timeline-item::before {
+  position: absolute;
+  top: 4px;
+  left: -16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  content: '';
+  background: var(--teal);
+}
+.timeline-item span {
+  color: var(--muted);
+}
+.timeline-item p {
+  margin: 0;
+  line-height: 1.45;
+}
+/* Thu hẹp khung chi tiết và giảm padding trên tablet. */
+@media (max-width: 1080px) {
+  .customer-detail {
+    width: 276px;
+    flex-basis: 276px;
+  }
+  .consultation-layout {
+    gap: 14px;
+  }
+  .customer-table-panel {
+    padding-inline: 14px;
+  }
+  th, td {
+    padding-inline: 10px;
+  }
+}
+/* Chuyển bảng và chi tiết thành hai khối xếp dọc trên điện thoại. */
+@media (max-width: 760px) {
+  .consultation-layout {
+    flex-direction: column;
+  }
+  .customer-table-panel {
+    width: 100%;
+  }
+  .table-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .table-controls {
+    width: 100%;
+    flex-direction: column;
+  }
+  .table-controls input, .table-controls select {
+    width: 100%;
+  }
+  .table-toolbar > span {
+    align-self: flex-end;
+  }
+  .customer-detail {
+    width: 100%;
+    flex-basis: auto;
+  }
+}

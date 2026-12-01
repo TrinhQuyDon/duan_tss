@@ -1,0 +1,38 @@
+<main class="auth-page">
+  <form class="auth-card" (ngSubmit)="submit()">
+    <div class="brand brand-dark">
+      <span class="brand-mark"></span>
+      <span>CRM Care</span>
+    </div>
+    <h1>Đăng nhập</h1>
+    <label>
+      Tên đăng nhập
+      <input
+        type="text"
+        [(ngModel)]="username"
+        name="username"
+        required
+        autocomplete="username"
+        placeholder="Tên đăng nhập trong SQL"
+      >
+    </label>
+    <label>
+      Mật khẩu
+      <input
+        type="password"
+        [(ngModel)]="password"
+        name="password"
+        required
+        placeholder="Nhập mật khẩu"
+      >
+    </label>
+    <button class="button button-primary button-full" type="submit" [disabled]="busy">
+      Đăng nhập
+    </button>
+    @if (message) {
+      <p class="api-error" role="alert">{{ message }}</p>
+    }
+    <p class="auth-switch">Chưa có tài khoản? <a routerLink="/signup">Đăng ký</a></p>
+    <a class="muted back-link" routerLink="/">← Về trang chủ</a>
+  </form>
+</main>

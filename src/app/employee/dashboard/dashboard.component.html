@@ -1,0 +1,97 @@
+<div class="dashboard-page">
+  <div class="dashboard-toolbar">
+    <span class="muted">Thống kê yêu cầu tư vấn đã lưu trong SQL Server</span>
+    <span class="muted">Cập nhật {{ updatedAt }}</span>
+  </div>
+  @if (errorMessage) {
+    <p class="api-error" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (!loading && !errorMessage) {
+    <section class="stat-grid">
+      <article class="panel stat-card"><span>Tổng yêu cầu tư vấn</span><strong>{{ total }}</strong></article>
+      <article class="panel stat-card"><span>Chưa tư vấn</span><strong>{{ pending }}</strong></article>
+      <article class="panel stat-card"><span>Đã chốt</span><strong>{{ replied }}</strong></article>
+      <article class="panel stat-card"><span>Chờ tiếp nhận</span><strong>{{ pending }}</strong></article>
+    </section>
+
+    <section class="analytics-grid">
+      <article class="panel chart-card">
+        <h2>Yêu cầu mới trong 7 ngày</h2>
+        <div class="bar-chart">
+          @for (bar of daily; track bar.label) {
+            <div class="bar-item">
+              <span class="bar-value">{{ bar.count }}</span>
+              <div class="bar" [style.height.%]="bar.height"></div>
+              <small>{{ bar.label }}</small>
+            </div>
+          }
+        </div>
+      </article>
+      <article class="panel chart-card">
+        <h2>Tiến độ xử lý</h2>
+        <div class="meter-row">
+          <div class="meter-label">
+            <span>Chưa tư vấn</span>
+            <b>{{ pending }}</b>
+          </div>
+          <div class="meter-track">
+            <i [style.width.%]="total ? pending / total * 100 : 0"></i>
+          </div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label">
+            <span>Đã chốt</span>
+            <b>{{ replied }}</b>
+          </div>
+          <div class="meter-track">
+            <i [style.width.%]="total ? replied / total * 100 : 0"></i>
+          </div>
+        </div>
+        @if (total === 0) {
+          <p class="muted">
+            Số liệu sẽ xuất hiện sau khi có yêu cầu được gửi và lưu thành công.
+          </p>
+        }
+      </article>
+      <article class="panel chart-card today-card">
+        <h2>Yêu cầu mới nhất</h2>
+        @if (recentRequests.length === 0) {
+          <p class="muted">Chưa có dữ liệu.</p>
+        }
+        @for (request of recentRequests; track request.id) {
+          <div class="task-row">
+            <b>{{ request.name }}</b>
+            <span> · {{ request.subject }}</span>
+            <small>{{ request.createdAt | date:'dd/MM' }}</small>
+          </div>
+        }
+      </article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel chart-card">
+        <h2>Cần tiếp nhận</h2>
+        @if (pending === 0) {
+          <p class="muted">Không có yêu cầu đang chờ.</p>
+        }
+        @for (request of requests; track request.id) {
+          @if (request.status === 'pending') {
+            <div class="task-row">
+              <b>{{ request.name }}</b>
+              <span> · {{ request.email }}</span>
+              <small>{{ request.createdAt | date:'dd/MM' }}</small>
+            </div>
+          }
+        }
+      </article>
+      <article class="panel chart-card">
+        <h2>Lưu trữ dữ liệu</h2>
+        <p class="muted">
+          Các chỉ số trên được tính từ danh sách yêu cầu tư vấn trả về bởi backend.
+          Dữ liệu gốc nằm trong bảng dbo.khach_hang.
+        </p>
+      </article>
+    </section>
+  }
+</div>

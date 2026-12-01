@@ -1,0 +1,117 @@
+.register-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 0 17px;
+  font-weight: 700;
+}
+.register-content {
+  width: min(1240px, calc(100% - 60px));
+  flex: 1;
+  align-self: center;
+  padding: 54px 0 58px;
+}
+.register-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 54px;
+}
+.register-intro {
+  flex: 0 1 45%;
+  padding-top: 4px;
+}
+.register-intro h1 {
+  max-width: 610px;
+  margin: 14px 0 18px;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+.register-intro > p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.65;
+}
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 30px 0 0;
+  padding: 0;
+  color: var(--muted);
+  list-style: none;
+}
+.check-list li::before {
+  margin-right: 13px;
+  color: var(--teal);
+  content: '✓';
+  font-weight: 800;
+}
+.register-form {
+  flex: 1 1 55%;
+  padding: 28px 31px;
+}
+.register-form input, .register-form textarea {
+  width: 100%;
+  font-weight: 400;
+}
+.form-two {
+  display: flex;
+  gap: 16px;
+}
+.form-two label {
+  min-width: 0;
+  flex: 1;
+}
+.register-form textarea {
+  resize: vertical;
+}
+.register-form label > small {
+  font-weight: 400;
+}
+.consent {
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 10px !important;
+  color: var(--muted);
+  font-size: 14px;
+}
+.consent input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin: 2px 0 0;
+  accent-color: var(--teal);
+}
+.register-form .button {
+  margin-top: 1px;
+}
+@media (max-width: 1080px) {
+  .register-content {
+    gap: 28px;
+  }
+}
+@media (max-width: 760px) {
+  .register-content {
+    width: min(100% - 32px, 560px);
+    padding-block: 30px;
+  }
+  .register-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+  }
+  .register-intro h1 {
+    font-size: 35px;
+  }
+  .register-intro > p {
+    font-size: 16px;
+  }
+  .register-form {
+    padding: 21px 18px;
+  }
+  .form-two {
+    flex-direction: column;
+    gap: 0;
+  }
+}

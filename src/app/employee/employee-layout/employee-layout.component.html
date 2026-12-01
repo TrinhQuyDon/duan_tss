@@ -1,0 +1,28 @@
+<div class="employee-layout">
+  <aside class="employee-sidebar">
+    <a class="brand" routerLink="/employee/dashboard">
+      <span class="brand-mark"></span>
+      <span>CRM Care</span>
+    </a>
+    <nav class="employee-side-nav" aria-label="Điều hướng nhân viên">
+      <a routerLink="/employee/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/employee/customers" routerLinkActive="active">Khách hàng</a>
+    </nav>
+    <div class="employee-sidebar-bottom">
+      <span class="employee-online-dot"></span>
+      Hệ thống CRM
+    </div>
+  </aside>
+
+  <section class="employee-main">
+    <header class="employee-topbar">
+      <h1>{{ pageTitle }}</h1>
+      <div class="employee-topbar-user">
+        <button class="button button-outline" type="button" (click)="logout()">Đăng xuất</button>
+      </div>
+    </header>
+    <main class="employee-content">
+      <router-outlet />
+    </main>
+  </section>
+</div>

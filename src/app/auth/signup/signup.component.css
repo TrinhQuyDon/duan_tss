@@ -1,0 +1,71 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 100%, #0f3c35, #10241f 72%);
+}
+.auth-card {
+  width: min(100%, 440px);
+  display: flex;
+  flex-direction: column;
+  padding: 34px 37px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 22px 70px rgb(0 0 0 / 18%);
+}
+.auth-card .brand {
+  padding: 0 0 21px;
+  font-size: 18px;
+}
+.auth-card .brand-mark {
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+  border-radius: 7px;
+  background: var(--teal);
+}
+.auth-card h1 {
+  margin: 0 0 5px;
+  font-size: 25px;
+}
+.auth-card > p {
+  margin: 0 0 20px;
+}
+.auth-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0 0 17px;
+  font-weight: 700;
+}
+.auth-card input {
+  width: 100%;
+}
+.auth-card .button {
+  margin-top: 1px;
+}
+.auth-foot {
+  margin: 14px 0 10px !important;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.back-link {
+  align-self: center;
+  font-size: 13px;
+}
+.auth-switch {
+  margin: 13px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+.auth-switch a {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

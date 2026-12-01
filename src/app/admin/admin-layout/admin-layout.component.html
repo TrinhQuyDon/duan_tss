@@ -1,0 +1,26 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/admin/consultations">
+      <span class="brand-mark"></span>
+      <span>CRM Care</span>
+    </a>
+    <nav class="side-nav" aria-label="Điều hướng quản trị">
+      <a routerLink="/admin/consultations" routerLinkActive="active">Yêu cầu tư vấn</a>
+      <a routerLink="/admin/employees" routerLinkActive="active">Nhân viên</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="online-dot"></span>
+      Hệ thống CRM
+    </div>
+  </aside>
+
+  <section class="admin-main">
+    <header class="topbar">
+      <h1>{{ pageTitle }}</h1>
+      <button class="button button-outline" type="button" (click)="logout()">Đăng xuất</button>
+    </header>
+    <main class="admin-content">
+      <router-outlet />
+    </main>
+  </section>
+</div>

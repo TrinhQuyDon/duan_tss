@@ -1,0 +1,93 @@
+<main class="auth-page">
+  <form class="auth-card" (ngSubmit)="submit()">
+    <a class="brand brand-dark" routerLink="/">
+      <span class="brand-mark"></span>
+      <span>CRM Care</span>
+    </a>
+    <h1>Đăng ký tài khoản khách hàng</h1>
+    <label>
+      Họ và tên
+      <input
+        [(ngModel)]="name"
+        name="name"
+        required
+        autocomplete="name"
+        placeholder="Nguyễn Văn A"
+      >
+    </label>
+    <label>
+      Tên đăng nhập
+      <input
+        type="text"
+        [(ngModel)]="username"
+        name="username"
+        required
+        autocomplete="username"
+        placeholder="Chọn tên đăng nhập"
+      >
+    </label>
+    <label>
+      Email
+      <input
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        required
+        maxlength="100"
+        autocomplete="email"
+        placeholder="ban@example.com"
+      >
+    </label>
+    <label>
+      Số điện thoại
+      <input
+        type="tel"
+        [(ngModel)]="phone"
+        name="phone"
+        required
+        minlength="10"
+        maxlength="10"
+        pattern="[0-9]{10}"
+        autocomplete="tel"
+        placeholder="0900000000"
+      >
+    </label>
+    <label>
+      Mật khẩu
+      <input
+        type="password"
+        [(ngModel)]="password"
+        name="password"
+        required
+        minlength="6"
+        autocomplete="new-password"
+        placeholder="Ít nhất 6 ký tự"
+      >
+    </label>
+    <label>
+      Nhập lại mật khẩu
+      <input
+        type="password"
+        [(ngModel)]="passwordConfirm"
+        name="passwordConfirm"
+        required
+        minlength="6"
+        autocomplete="new-password"
+        placeholder="Nhập lại mật khẩu"
+      >
+    </label>
+    <button class="button button-primary button-full" type="submit" [disabled]="busy">
+      {{ busy ? 'Đang tạo tài khoản…' : 'Đăng ký' }}
+    </button>
+    @if (success) {
+      <p class="success-message">
+        Tài khoản khách hàng đã được lưu vào SQL Server.
+        <a routerLink="/login">Đăng nhập ngay</a>
+      </p>
+    }
+    @if (message) {
+      <p class="api-error" role="alert">{{ message }}</p>
+    }
+    <p class="auth-switch">Đã có tài khoản? <a routerLink="/login">Đăng nhập</a></p>
+  </form>
+</main>

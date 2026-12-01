@@ -1,0 +1,146 @@
+<div class="public-site">
+  <header class="public-header home-header">
+    <a class="brand brand-dark" routerLink="/">
+      <span class="brand-mark"></span>
+      <span>CRM Care</span>
+    </a>
+
+    <nav>
+      <a routerLink="/">Trang chủ</a>
+
+      <div class="account-menu">
+        <button
+          class="account-menu-trigger"
+          type="button"
+          (click)="toggleAccountMenu()"
+          [attr.aria-expanded]="accountMenuOpen"
+          aria-label="Mở menu tài khoản"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 20c.7-3.4 3.2-5.2 7-5.2s6.3 1.8 7 5.2"></path>
+          </svg>
+        </button>
+
+        @if (accountMenuOpen && sessionChecked) {
+          <div class="account-dropdown">
+            @if (isAuthenticated) {
+            <button class="account-dropdown-action" type="button" (click)="logout()" [disabled]="loggingOut">
+              {{ loggingOut ? 'Đang đăng xuất…' : 'Đăng xuất' }}
+            </button>
+              @if (logoutMessage) {
+                <p class="account-dropdown-error" role="alert">{{ logoutMessage }}</p>
+              }
+            } @else {
+              <a routerLink="/login" (click)="closeAccountMenu()">Đăng nhập</a>
+              <a routerLink="/signup" (click)="closeAccountMenu()">Đăng ký tài khoản</a>
+            }
+          </div>
+        }
+      </div>
+
+      <a
+        class="button button-primary"
+        [routerLink]="consultationRoute"
+        [attr.aria-disabled]="!sessionChecked"
+      >
+        Tư vấn ngay
+      </a>
+    </nav>
+  </header>
+
+  <main class="home-content">
+    <section class="home-hero">
+      <div>
+        <span class="eyebrow">Tư vấn miễn phí</span>
+        <h1>Để lại thông tin, chúng tôi sẽ liên hệ trong 24 giờ</h1>
+        <p>
+          Chỉ mất một phút để đăng ký. Nhân viên phụ trách sẽ gọi hoặc nhắn cho bạn
+          để hiểu nhu cầu và đưa ra giải pháp phù hợp.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="button button-primary"
+            [routerLink]="consultationRoute"
+            [attr.aria-disabled]="!sessionChecked"
+          >
+            Tư vấn ngay
+          </a>
+          <a class="button button-outline" href="#how-it-works">Xem cách hoạt động</a>
+        </div>
+      </div>
+
+      <article class="panel journey-card">
+        <h2>Hành trình của yêu cầu</h2>
+        <div class="journey-step">
+          <i>✓</i>
+          <div>
+            <b>Đăng ký</b>
+            <span>Bạn điền form, mất khoảng 1 phút</span>
+          </div>
+        </div>
+        <div class="journey-step">
+          <i>✓</i>
+          <div>
+            <b>Phân công nhân viên</b>
+            <span>Hệ thống giao cho người phù hợp</span>
+          </div>
+        </div>
+        <div class="journey-step">
+          <i>3</i>
+          <div>
+            <b>Liên hệ tư vấn</b>
+            <span>Gọi điện, email hoặc hẹn gặp</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="feature-section">
+      <h2>Vì sao chọn chúng tôi</h2>
+      <div class="feature-grid">
+        <article class="panel feature-card">
+          <i>24h</i>
+          <h3>Phản hồi nhanh</h3>
+          <p>Mọi đăng ký được liên hệ lại trong vòng 24 giờ làm việc.</p>
+        </article>
+        <article class="panel feature-card">
+          <i>1:1</i>
+          <h3>Tư vấn riêng</h3>
+          <p>Một nhân viên phụ trách theo sát nhu cầu của bạn từ đầu đến cuối.</p>
+        </article>
+        <article class="panel feature-card">
+          <i>✓</i>
+          <h3>Theo dõi rõ ràng</h3>
+          <p>Mỗi lần trao đổi đều được ghi lại để không phải nhắc lại từ đầu.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="feature-section how-section" id="how-it-works">
+      <h2>Cách hoạt động</h2>
+      <div class="feature-grid">
+        <article class="panel feature-card">
+          <i>1</i>
+          <h3>Điền form đăng ký</h3>
+          <p>Họ tên, email, số điện thoại và nhu cầu của bạn.</p>
+        </article>
+        <article class="panel feature-card">
+          <i>2</i>
+          <h3>Nhân viên liên hệ</h3>
+          <p>Bạn nhận cuộc gọi hoặc email theo kênh đã chọn.</p>
+        </article>
+        <article class="panel feature-card">
+          <i>3</i>
+          <h3>Nhận giải pháp</h3>
+          <p>Cùng thống nhất bước tiếp theo và lịch hẹn lần sau.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="public-footer">
+    <span>© 2026 CRM Care</span>
+    <span>hotro&#64;crmcare.example · 1900 0000</span>
+  </footer>
+</div>
