@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CRM Care
 
 CRM Care uses SQL Server database `CRM_DB2` and the four tables `dbo.nhan_vien`,
@@ -55,3 +56,6 @@ CRM Care uses SQL Server database `CRM_DB2` and the four tables `dbo.nhan_vien`,
 - Admin and employee request lists join the customer and assigned employee
   tables. Replies are saved as `ghi_chu_cham_soc` records.
 - `SUPPORT_EMAIL` controls the optional contact address shown in the UI.
+=======
+# duan_tss
+>>>>>>> d9fe8476aa80acc6658f5184f41b96376afa4479
