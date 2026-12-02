@@ -1,0 +1,67 @@
+<div class="chat-container">
+  <!-- Sidebar danh bạ -->
+  <div class="chat-sidebar">
+    <div class="sidebar-header">
+      <h4>Danh bạ nội bộ</h4>
+    </div>
+    <div class="user-list">
+      <div 
+        *ngFor="let user of users" 
+        class="user-item" 
+        [class.active]="selectedUser?.employeeId === user.employeeId"
+        (click)="selectUser(user)"
+      >
+        <div class="user-avatar">{{ user.fullName.charAt(0) }}</div>
+        <div class="user-info">
+          <div class="user-name">{{ user.fullName }}</div>
+          <div class="user-dept">{{ user.departmentName }}</div>
+        </div>
+        <div *ngIf="user.unreadCount && user.unreadCount > 0" class="user-unread-badge">
+          {{ user.unreadCount > 99 ? '99+' : user.unreadCount }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Khu vực chat chính -->
+  <div class="chat-main" *ngIf="selectedUser; else noSelection">
+    <div class="chat-header">
+      <div class="user-avatar">{{ selectedUser.fullName.charAt(0) }}</div>
+      <div class="user-info">
+        <div class="user-name">{{ selectedUser.fullName }}</div>
+        <div class="user-dept">{{ selectedUser.departmentName }}</div>
+      </div>
+    </div>
+
+    <div class="chat-messages" #chatMessagesContainer>
+      <div 
+        *ngFor="let msg of messages" 
+        class="message-wrapper" 
+        [class.my-message]="msg.senderId === currentUserId"
+      >
+        <div class="message-bubble">
+          <div class="message-content">{{ msg.content }}</div>
+          <div class="message-time">{{ msg.sentAt | date:'shortTime' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <input 
+        type="text" 
+        [(ngModel)]="newMessage" 
+        (keyup.enter)="sendMessage()" 
+        placeholder="Nhập tin nhắn..." 
+        class="chat-input"
+      />
+      <button class="btn-send" (click)="sendMessage()" [disabled]="!newMessage.trim()">Gửi</button>
+    </div>
+  </div>
+
+  <ng-template #noSelection>
+    <div class="chat-no-selection">
+      <div class="empty-icon">💬</div>
+      <h3>Chọn một đồng nghiệp để bắt đầu trò chuyện</h3>
+    </div>
+  </ng-template>
+</div>
