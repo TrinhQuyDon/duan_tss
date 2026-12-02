@@ -244,9 +244,9 @@ def create_employee():
             return jsonify(message="Tên đăng nhập hoặc email này đã được sử dụng."), 409
         cursor.execute("""
             INSERT INTO dbo.nhan_vien
-                (ten_dang_nhap, email, mat_khau, ho_ten, so_dien_thoai, vai_tro)
+                (ten_dang_nhap, email, mat_khau, ho_ten, so_dien_thoai, vai_tro, ngay_tao)
             OUTPUT INSERTED.ma_nhan_vien
-            VALUES (?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, DATEADD(HOUR, 7, GETUTCDATE()))
         """, (username, email, generate_password_hash(password), name, phone, EMPLOYEE_ROLE))
         employee_id = cursor.fetchone()[0]
         connection.commit()
@@ -409,9 +409,9 @@ def create_request():
         cursor = connection.cursor()
         cursor.execute("""
             INSERT INTO dbo.phieu_tu_van
-                (ma_khach_hang, dich_vu, ho_ten_lien_he, sdt_lien_he, noi_dung)
+                (ma_khach_hang, dich_vu, ho_ten_lien_he, sdt_lien_he, noi_dung, ngay_gui)
             OUTPUT INSERTED.ma_phieu, INSERTED.ngay_gui
-            VALUES (?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, DATEADD(HOUR, 7, GETUTCDATE()))
         """, (session["ma_khach_hang"], subject, name, phone, message))
         row = cursor.fetchone()
         connection.commit()
@@ -519,8 +519,8 @@ def update_request(request_id):
 
         if reply:
             cursor.execute("""
-                INSERT INTO dbo.ghi_chu_cham_soc (ma_phieu, ma_nhan_vien, noi_dung_ghi_chu)
-                VALUES (?, ?, ?)
+                INSERT INTO dbo.ghi_chu_cham_soc (ma_phieu, ma_nhan_vien, noi_dung_ghi_chu, ngay_ghi)
+                VALUES (?, ?, ?, DATEADD(HOUR, 7, GETUTCDATE()))
             """, (request_id, employee_id, reply))
         connection.commit()
         return jsonify(ok=True), 200

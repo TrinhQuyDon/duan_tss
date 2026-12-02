@@ -82,8 +82,8 @@ def main():
                 cursor.execute(
                     """
                     INSERT INTO dbo.nhan_vien
-                        (ten_dang_nhap, email, mat_khau, ho_ten, so_dien_thoai, vai_tro)
-                    VALUES (?, ?, ?, ?, ?, N'Quản trị viên')
+                        (ten_dang_nhap, email, mat_khau, ho_ten, so_dien_thoai, vai_tro, ngay_tao)
+                    VALUES (?, ?, ?, ?, ?, N'Quản trị viên', DATEADD(HOUR, 7, GETUTCDATE()))
                     """,
                     (username, email, password_hash, name, phone),
                 )
